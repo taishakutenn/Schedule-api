@@ -29,9 +29,10 @@ class ClassSessionTypeService:
             )
         return session_type
 
-    async def _get_all_types(self, pagination: Pagination) -> list[ClassSessionType]:
+    async def _get_types(self, pagination: Pagination) -> list[ClassSessionType]:
         """Получение всех типов занятий"""
-        types = await self.type_repo.get_all_entities(pagination=pagination)
+        filter_data = {}
+        types = await self.type_repo.get_entities_by_filter(pagination=pagination, **filter_data)
         return types
 
     async def _create_type(self, type_data: CreateClassSessionType) -> ClassSessionType:

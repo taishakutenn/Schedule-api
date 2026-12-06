@@ -9,7 +9,7 @@ from app.core.exceptions.exceptions import NotFoundException
 from app.db.models.semester import Semester
 from app.src.plan.service import PlanService
 from app.src.semester.repository import SemesterRepository
-from app.src.semester.schemas import CreateSemester, UpdateSemester
+from app.src.semester.schemas import CreateSemester, SemestersFilters, UpdateSemester
 
 
 class SemesterService:
@@ -25,17 +25,16 @@ class SemesterService:
             raise NotFoundException(service="Semester", message="Семестр с таким ID не найден")
         return semester
 
-    async def _get_all_semesters(self, pagination: Pagination) -> list[Semester]:
-        """Получение всех семестров"""
-        semesters = await self.semester_repo.get_all_entities(pagination=pagination)
-        return semesters
-
-    async def _get_semesters_by_plan(self, plan_id: int, pagination: Pagination) -> list[Semester]:
-        """Получение всех семестров конкретного учебного плана"""
-        await self.plan_service._get_plan_by_id(plan_id)
-        semesters = await self.semester_repo.get_entities_by_filter(
-            pagination=pagination, plan_id=plan_id
+    async def _get_semesters(self, pagination: Pagination, filters: SemestersFilters) -> list[Semester]:
+        """Получение семестров с необязательной фильтрацией"""
+        filter_data = filters.model_dump(
+            exclude_unset=True,
+            exclude_none=True,
         )
+        if filters.plan_id is not None:
+            await self.plan_service._get_plan_by_id(filters.plan_id)
+
+        semesters = await self.semester_repo.get_entities_by_filter(pagination=pagination, **filter_data)
         return semesters
 
     async def _create_semester(self, semester_data: CreateSemester) -> Semester:

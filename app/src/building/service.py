@@ -23,9 +23,10 @@ class BuildingService:
             raise NotFoundException(service="Building", message="Корпус с таким номером не найден")
         return building
 
-    async def _get_all_buildings(self, pagination: Pagination) -> list[Building]:
+    async def _get_buildings(self, pagination: Pagination) -> list[Building]:
         """Получение всех корпусов"""
-        buildings = await self.building_repo.get_all_entities(pagination=pagination)
+        filter_data = {}
+        buildings = await self.building_repo.get_entities_by_filter(pagination=pagination, **filter_data)
         return buildings
 
     async def _create_building(self, building_data: CreateBuilding) -> Building:

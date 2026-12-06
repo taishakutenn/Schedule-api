@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 
 from app.core.base_schemas import Pagination
-from app.src.cabinet.schemas import CreateCabinet, ShowCabinet, UpdateCabinet
+from app.src.cabinet.schemas import CabinetsFilters, CreateCabinet, ShowCabinet, UpdateCabinet
 from app.src.cabinet.service import CabinetService
 
 cabinet_router = APIRouter(prefix="/cabinets", tags=["cabinets"])
@@ -23,24 +23,12 @@ async def get_cabinet_by_id(cabinet_id: int, cabinet_service: Annotated[CabinetS
 
 
 @cabinet_router.get("", response_model=list[ShowCabinet], status_code=200)
-async def get_all_cabinets(
+async def get_cabinets(
     cabinet_service: Annotated[CabinetService, Depends(CabinetService)],
     pagination: Annotated[Pagination, Depends()],
+    filters: Annotated[CabinetsFilters, Depends()],
 ):
-    return await cabinet_service._get_all_cabinets(pagination)
-
-
-@cabinet_router.get(
-    "/{building_number}",
-    response_model=list[ShowCabinet],
-    status_code=200,
-)
-async def get_cabinets_by_building(
-    building_number: int,
-    cabinet_service: Annotated[CabinetService, Depends(CabinetService)],
-    pagination: Annotated[Pagination, Depends()],
-):
-    return await cabinet_service._get_cabinets_by_building(building_number, pagination)
+    return await cabinet_service._get_cabinets(pagination, filters)
 
 
 @cabinet_router.delete("/{cabinet_id}", response_model=bool, status_code=200)

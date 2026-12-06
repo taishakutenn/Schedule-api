@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 
 from app.core.base_schemas import Pagination
-from app.src.semester.schemas import CreateSemester, ShowSemester, UpdateSemester
+from app.src.semester.schemas import CreateSemester, SemestersFilters, ShowSemester, UpdateSemester
 from app.src.semester.service import SemesterService
 
 semester_router = APIRouter(prefix="/semesters", tags=["semesters"])
@@ -20,20 +20,12 @@ async def get_semester_by_id(semester_id: int, semester_service: Annotated[Semes
 
 
 @semester_router.get("", response_model=list[ShowSemester], status_code=200)
-async def get_all_semesters(
+async def get_semesters(
     semester_service: Annotated[SemesterService, Depends(SemesterService)],
     pagination: Annotated[Pagination, Depends()],
+    filters: Annotated[SemestersFilters, Depends()],
 ):
-    return await semester_service._get_all_semesters(pagination)
-
-
-@semester_router.get("/{plan_id}", response_model=list[ShowSemester], status_code=200)
-async def get_semesters_by_plan(
-    plan_id: int,
-    semester_service: Annotated[SemesterService, Depends(SemesterService)],
-    pagination: Annotated[Pagination, Depends()],
-):
-    return await semester_service._get_semesters_by_plan(plan_id, pagination)
+    return await semester_service._get_semesters(pagination, filters)
 
 
 @semester_router.delete("/{semester_id}", response_model=bool, status_code=200)

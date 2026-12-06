@@ -20,11 +20,11 @@ async def get_specialty_by_code(code: str, specialty_service: Annotated[Specialt
 
 
 @specialty_router.get("", response_model=list[ShowSpecialty], status_code=200)
-async def get_all_specialties(
+async def get_specialties(
     specialty_service: Annotated[SpecialtyService, Depends(SpecialtyService)],
     pagination: Annotated[Pagination, Depends()],
 ):
-    return await specialty_service._get_all_specialties(pagination)
+    return await specialty_service._get_specialties(pagination)
 
 
 @specialty_router.delete("/{code}", response_model=bool, status_code=200)

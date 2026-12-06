@@ -23,9 +23,10 @@ class SpecialtyService:
             raise NotFoundException(service="Specialty", message="Специальность с таким кодом не найдена")
         return specialty
 
-    async def _get_all_specialties(self, pagination: Pagination) -> list[Specialty]:
+    async def _get_specialties(self, pagination: Pagination) -> list[Specialty]:
         """Получение всех специальностей"""
-        specialties = await self.specialty_repo.get_all_entities(pagination=pagination)
+        filter_data = {}
+        specialties = await self.specialty_repo.get_entities_by_filter(pagination=pagination, **filter_data)
         return specialties
 
     async def _create_specialty(self, specialty_data: CreateSpecialty) -> Specialty:

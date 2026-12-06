@@ -8,7 +8,7 @@ from app.core.dependies import get_db
 from app.core.exceptions.exceptions import NotFoundException
 from app.db.models.cabinet import Cabinet
 from app.src.cabinet.repository import CabinetRepository
-from app.src.cabinet.schemas import CreateCabinet, UpdateCabinet
+from app.src.cabinet.schemas import CabinetsFilters, CreateCabinet, UpdateCabinet
 
 
 class CabinetService:
@@ -23,16 +23,13 @@ class CabinetService:
             raise NotFoundException(service="Cabinet", message="Кабинет с таким ID не найден")
         return cabinet
 
-    async def _get_all_cabinets(self, pagination: Pagination) -> list[Cabinet]:
-        """Получение всех кабинетов"""
-        cabinets = await self.cabinet_repo.get_all_entities(pagination=pagination)
-        return cabinets
-
-    async def _get_cabinets_by_building(self, building_number: int, pagination: Pagination) -> list[Cabinet]:
-        """Получение всех кабинетов в конкретном здании"""
-        cabinets = await self.cabinet_repo.get_entities_by_filter(
-            pagination=pagination, building_number=building_number
+    async def _get_cabinets(self, pagination: Pagination, filters: CabinetsFilters) -> list[Cabinet]:
+        """Получение кабинетов с необязательной фильтрацией"""
+        filter_data = filters.model_dump(
+            exclude_unset=True,
+            exclude_none=True,
         )
+        cabinets = await self.cabinet_repo.get_entities_by_filter(pagination=pagination, **filter_data)
         return cabinets
 
     async def _create_cabinet(self, cabinet_data: CreateCabinet) -> Cabinet:

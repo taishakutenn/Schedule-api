@@ -20,11 +20,11 @@ async def get_teacher_by_id(teacher_id: int, teacher_service: Annotated[TeacherS
 
 
 @teacher_router.get("", response_model=list[ShowTeacher], status_code=200)
-async def get_all_teachers(
+async def get_teachers(
     teacher_service: Annotated[TeacherService, Depends(TeacherService)],
     pagination: Annotated[Pagination, Depends()],
 ):
-    return await teacher_service._get_all_teachers(pagination)
+    return await teacher_service._get_teachers(pagination)
 
 
 @teacher_router.delete("/{teacher_id}", response_model=bool, status_code=200)

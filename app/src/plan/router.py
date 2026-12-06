@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 
 from app.core.base_schemas import Pagination
-from app.src.plan.schemas import CreatePlan, ShowPlan, UpdatePlan
+from app.src.plan.schemas import CreatePlan, PlansFilters, ShowPlan, UpdatePlan
 from app.src.plan.service import PlanService
 
 plan_router = APIRouter(prefix="/plans", tags=["plans"])
@@ -20,20 +20,12 @@ async def get_plan_by_id(plan_id: int, plan_service: Annotated[PlanService, Depe
 
 
 @plan_router.get("", response_model=list[ShowPlan], status_code=200)
-async def get_all_plans(
+async def get_plans(
     plan_service: Annotated[PlanService, Depends(PlanService)],
     pagination: Annotated[Pagination, Depends()],
+    filters: Annotated[PlansFilters, Depends()],
 ):
-    return await plan_service._get_all_plans(pagination)
-
-
-@plan_router.get("/{specialty_code}", response_model=list[ShowPlan], status_code=200)
-async def get_plans_by_specialty(
-    specialty_code: str,
-    plan_service: Annotated[PlanService, Depends(PlanService)],
-    pagination: Annotated[Pagination, Depends()],
-):
-    return await plan_service._get_plans_by_specialty(specialty_code, pagination)
+    return await plan_service._get_plans(pagination, filters)
 
 
 @plan_router.delete("/{plan_id}", response_model=bool, status_code=200)

@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 
 from app.core.base_schemas import Pagination
-from app.src.group.schemas import CreateGroup, ShowGroup, UpdateGroup
+from app.src.group.schemas import CreateGroup, GroupsFilters, ShowGroup, UpdateGroup
 from app.src.group.service import GroupService
 
 group_router = APIRouter(prefix="/groups", tags=["groups"])
@@ -20,20 +20,12 @@ async def get_group_by_name(name: str, group_service: Annotated[GroupService, De
 
 
 @group_router.get("", response_model=list[ShowGroup], status_code=200)
-async def get_all_groups(
+async def get_groups(
     group_service: Annotated[GroupService, Depends(GroupService)],
     pagination: Annotated[Pagination, Depends()],
+    filters: Annotated[GroupsFilters, Depends()],
 ):
-    return await group_service._get_all_groups(pagination)
-
-
-@group_router.get("/{specialty_code}", response_model=list[ShowGroup], status_code=200)
-async def get_groups_by_specialty(
-    specialty_code: str,
-    group_service: Annotated[GroupService, Depends(GroupService)],
-    pagination: Annotated[Pagination, Depends()],
-):
-    return await group_service._get_groups_by_specialty(specialty_code, pagination)
+    return await group_service._get_groups(pagination, filters)
 
 
 @group_router.delete("/{name}", response_model=bool, status_code=200)

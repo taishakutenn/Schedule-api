@@ -36,9 +36,10 @@ class UserService:
         users = await self.user_repo.get_entities_by_filter(role=role)
         return users
 
-    async def _get_all_users(self) -> list[User]:
+    async def _get_users(self) -> list[User]:
         """Получение всех пользователей"""
-        users = await self.user_repo.get_all_entities()
+        filter_data = {}
+        users = await self.user_repo.get_entities_by_filter(**filter_data)
         return users
 
     async def _create_user(self, user_data: CreateUser) -> User:

@@ -8,7 +8,7 @@ from app.core.dependies import get_db
 from app.core.exceptions.exceptions import NotFoundException
 from app.db.models.plan import Plan
 from app.src.plan.repository import PlanRepository
-from app.src.plan.schemas import CreatePlan, UpdatePlan
+from app.src.plan.schemas import CreatePlan, PlansFilters, UpdatePlan
 from app.src.speciality.service import SpecialtyService
 
 
@@ -25,17 +25,16 @@ class PlanService:
             raise NotFoundException(service="Plan", message="Учебный план с таким ID не найден")
         return plan
 
-    async def _get_all_plans(self, pagination: Pagination) -> list[Plan]:
-        """Получение всех учебных планов"""
-        plans = await self.plan_repo.get_all_entities(pagination=pagination)
-        return plans
-
-    async def _get_plans_by_specialty(self, specialty_code: str, pagination: Pagination) -> list[Plan]:
-        """Получение всех учебных планов по коду специальности"""
-        await self.specialty_service._get_specialty_by_code(specialty_code)
-        plans = await self.plan_repo.get_entities_by_filter(
-            pagination=pagination, specialty_code=specialty_code
+    async def _get_plans(self, pagination: Pagination, filters: PlansFilters) -> list[Plan]:
+        """Получение учебных планов с необязательной фильтрацией"""
+        filter_data = filters.model_dump(
+            exclude_unset=True,
+            exclude_none=True,
         )
+        if filters.specialty_code is not None:
+            await self.specialty_service._get_specialty_by_code(filters.specialty_code)
+
+        plans = await self.plan_repo.get_entities_by_filter(pagination=pagination, **filter_data)
         return plans
 
     async def _create_plan(self, plan_data: CreatePlan) -> Plan:

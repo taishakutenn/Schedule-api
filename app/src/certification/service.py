@@ -26,9 +26,10 @@ class CertificationService:
             )
         return certification
 
-    async def _get_all_certifications(self, pagination: Pagination) -> list[Certification]:
+    async def _get_certifications(self, pagination: Pagination) -> list[Certification]:
         """Получение всех форм аттестации"""
-        certifications = await self.certification_repo.get_all_entities(pagination=pagination)
+        filter_data = {}
+        certifications = await self.certification_repo.get_entities_by_filter(pagination=pagination, **filter_data)
         return certifications
 
     async def _create_certification(self, certification_data: CreateCertification) -> Certification:

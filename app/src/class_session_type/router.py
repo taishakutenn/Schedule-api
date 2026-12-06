@@ -24,11 +24,11 @@ async def get_class_session_type_by_name(name: str, type_service: Annotated[Clas
 
 
 @class_session_type_router.get("", response_model=list[ShowClassSessionType], status_code=200)
-async def get_all_class_session_types(
+async def get_class_session_types(
     type_service: Annotated[ClassSessionTypeService, Depends(ClassSessionTypeService)],
     pagination: Annotated[Pagination, Depends()],
 ):
-    return await type_service._get_all_types(pagination)
+    return await type_service._get_types(pagination)
 
 
 @class_session_type_router.delete("/{name}", response_model=bool, status_code=200)

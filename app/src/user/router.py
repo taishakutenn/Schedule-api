@@ -29,11 +29,11 @@ async def get_user_by_uuid(
 
 
 @user_router.get("/search/all", response_model=list[ShowUser], status_code=200)
-async def get_all_users(
+async def get_users(
     user_service: Annotated[UserService, Depends(UserService)],
     current_user: Annotated[User, Depends(RoleChecker(["admin"]))]
 ):
-    return await user_service._get_all_users()
+    return await user_service._get_users()
 
 
 @user_router.get("/search/by-role/{role}", response_model=list[ShowUser], status_code=200)

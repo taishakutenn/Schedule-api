@@ -20,11 +20,11 @@ async def get_building_by_number(number: int, building_service: Annotated[Buildi
 
 
 @building_router.get("", response_model=list[ShowBuilding], status_code=200)
-async def get_all_buildings(
+async def get_buildings(
     building_service: Annotated[BuildingService, Depends(BuildingService)],
     pagination: Annotated[Pagination, Depends()],
 ):
-    return await building_service._get_all_buildings(pagination)
+    return await building_service._get_buildings(pagination)
 
 
 @building_router.delete("/{number}", response_model=bool, status_code=200)

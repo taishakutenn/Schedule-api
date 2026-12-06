@@ -24,11 +24,11 @@ async def get_certification_by_subject_id(subject_id: int, certification_service
 
 
 @certification_router.get("", response_model=list[ShowCertification], status_code=200)
-async def get_all_certifications(
+async def get_certifications(
     certification_service: Annotated[CertificationService, Depends(CertificationService)],
     pagination: Annotated[Pagination, Depends()],
 ):
-    return await certification_service._get_all_certifications(pagination)
+    return await certification_service._get_certifications(pagination)
 
 
 @certification_router.delete("/{subject_id}", response_model=bool, status_code=200)

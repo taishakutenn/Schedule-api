@@ -8,6 +8,12 @@ PlanYear = Annotated[int, Field(ge=2000, le=2100, description="Год учебн
 PlanSpecialtyCode = Annotated[str, Field(min_length=1, max_length=20, description="Код специальности", examples=["09.02.07"])]
 
 
+class PlansFilters(CustomBaseModel):
+    """Схема для фильтров, по которым можно искать учебные планы"""
+
+    specialty_code: PlanSpecialtyCode | None = None
+
+
 class BasePlanModel(CustomBaseModel):
     """Базовая схема со всеми возможными полями (все nullable для гибкости)"""
     year: PlanYear | None = None

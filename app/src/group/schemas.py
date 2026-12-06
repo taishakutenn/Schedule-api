@@ -12,6 +12,12 @@ GroupSpecialtyCode = Annotated[str, Field(min_length=1, max_length=20, descripti
 GroupPaymentForm = Annotated[str, Field(min_length=1, max_length=50, description="Название формы оплаты", examples=["Бюджетная"])]
 
 
+class GroupsFilters(CustomBaseModel):
+    """Схема для фильтров, по которым можно искать группы"""
+
+    specialty_code: GroupSpecialtyCode | None = None
+
+
 class BaseGroupModel(CustomBaseModel):
     """Базовая схема со всеми возможными полями (все nullable для гибкости)"""
     name: GroupName | None = None

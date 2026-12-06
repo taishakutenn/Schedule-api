@@ -8,7 +8,7 @@ from app.core.dependies import get_db
 from app.core.exceptions.exceptions import ConflictException, NotFoundException
 from app.db.models.group import Group
 from app.src.group.repository import GroupRepository
-from app.src.group.schemas import CreateGroup, UpdateGroup
+from app.src.group.schemas import CreateGroup, GroupsFilters, UpdateGroup
 from app.src.payment_form.service import PaymentFormService
 from app.src.speciality.service import SpecialtyService
 from app.src.teacher.service import TeacherService
@@ -29,17 +29,16 @@ class GroupService:
             raise NotFoundException(service="Group", message="Группа с таким названием не найдена")
         return group
 
-    async def _get_all_groups(self, pagination: Pagination) -> list[Group]:
-        """Получение всех групп"""
-        groups = await self.group_repo.get_all_entities(pagination=pagination)
-        return groups
-
-    async def _get_groups_by_specialty(self, specialty_code: str, pagination: Pagination) -> list[Group]:
-        """Получение всех групп по коду специальности"""
-        await self.specialty_service._get_specialty_by_code(specialty_code)
-        groups = await self.group_repo.get_entities_by_filter(
-            pagination=pagination, specialty_code=specialty_code
+    async def _get_groups(self, pagination: Pagination, filters: GroupsFilters) -> list[Group]:
+        """Получение групп с необязательной фильтрацией"""
+        filter_data = filters.model_dump(
+            exclude_unset=True,
+            exclude_none=True,
         )
+        if filters.specialty_code is not None:
+            await self.specialty_service._get_specialty_by_code(filters.specialty_code)
+
+        groups = await self.group_repo.get_entities_by_filter(pagination=pagination, **filter_data)
         return groups
 
     async def _create_group(self, group_data: CreateGroup) -> Group:

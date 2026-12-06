@@ -24,11 +24,11 @@ async def get_category_by_name(name: str, category_service: Annotated[TeacherCat
 
 
 @teacher_category_router.get("", response_model=list[ShowTeacherCategory], status_code=200)
-async def get_all_categories(
+async def get_categories(
     category_service: Annotated[TeacherCategoryService, Depends(TeacherCategoryService)],
     pagination: Annotated[Pagination, Depends()],
 ):
-    return await category_service._get_all_categories(pagination)
+    return await category_service._get_categories(pagination)
 
 
 @teacher_category_router.delete("/{name}", response_model=bool, status_code=200)

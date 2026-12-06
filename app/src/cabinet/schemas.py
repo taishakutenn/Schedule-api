@@ -10,8 +10,15 @@ CabinetState = Annotated[str, Field(max_length=50, description="Состояни
 BuildingNumber = Annotated[int, Field(gt=0, description="Номер корпуса", examples=[1])]
 
 
+class CabinetsFilters(CustomBaseModel):
+    """Схема для фильтров, по которым можно искать кабинеты (Используем поля отдельно от Базовой схемы, т.к. поля могут не совпадать)"""
+
+    building_number: BuildingNumber | None = None
+
+
 class BaseCabinetModel(CustomBaseModel):
     """Базовая схема со всеми возможными полями (все nullable для гибкости)"""
+
     number: CabinetNumber | None = None
     capacity: CabinetCapacity | None = None
     state: CabinetState | None = None
@@ -20,6 +27,7 @@ class BaseCabinetModel(CustomBaseModel):
 
 class CreateCabinet(BaseCabinetModel):
     """Схема создания"""
+
     number: CabinetNumber
     capacity: CabinetCapacity
     building_number: BuildingNumber
@@ -31,6 +39,7 @@ class UpdateCabinet(BaseCabinetModel):
 
 class ShowCabinet(BaseCabinetModel):
     """Схема ответа"""
+
     id: Annotated[int, Field(description="ID кабинета", examples=[418])]
     number: CabinetNumber
     capacity: CabinetCapacity

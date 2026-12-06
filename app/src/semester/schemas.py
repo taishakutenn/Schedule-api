@@ -10,6 +10,12 @@ PracticeWeeks = Annotated[float, Field(ge=0, description="Количество �
 PlanId = Annotated[int, Field(gt=0, description="ID учебного плана", examples=[1])]
 
 
+class SemestersFilters(CustomBaseModel):
+    """Схема для фильтров, по которым можно искать семестры"""
+
+    plan_id: PlanId | None = None
+
+
 class BaseSemesterModel(CustomBaseModel):
     """Базовая схема со всеми возможными полями (все nullable для гибкости)"""
     semester_number: SemesterNumber | None = None
