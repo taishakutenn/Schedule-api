@@ -32,7 +32,6 @@ class UpdateUser(BaseUserModel):
 class ShowUser(BaseUserModel):
     """Схема ответа"""
     uuid: Annotated[UUID, Field(description="ID пользователя")]
-    username: Username
     email: UserEmail
     role: UserRole
     is_active: Annotated[bool, Field(description="Статус активности аккаунта")]

@@ -17,7 +17,6 @@ class BaseSpecialtyModel(CustomBaseModel):
 class CreateSpecialty(BaseSpecialtyModel):
     """Схема создания"""
     code: SpecialtyCode
-    title: SpecialtyTitle
 
 
 class UpdateSpecialty(BaseSpecialtyModel):
@@ -27,4 +26,3 @@ class UpdateSpecialty(BaseSpecialtyModel):
 class ShowSpecialty(BaseSpecialtyModel):
     """Схема ответа"""
     code: SpecialtyCode
-    title: SpecialtyTitle

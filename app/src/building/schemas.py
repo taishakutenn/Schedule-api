@@ -33,6 +33,4 @@ class ShowBuilding(BaseBuildingModel):
     """Схема ответа"""
 
     number: BuildingNumber
-    city: BuildingCity
-    address: BuildingAddress
     is_active: IsActive
