@@ -1,6 +1,6 @@
 from typing import TypeVar
 
-from sqlalchemy import select
+from sqlalchemy import Text, cast, or_, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -33,9 +33,29 @@ class BaseRepository:
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
-    async def get_entities_by_filter(self, pagination: Pagination | None = None, **kwargs) -> list[ModelType]:
-        """Метод для получения множества записей по заданному фильтру"""
+    async def get_entities_by_filter(
+        self, pagination: Pagination | None = None, general_search_value: str | None = None, **kwargs
+    ) -> list[ModelType]:
+        """
+        Метод для получения множества записей по заданному фильтру
+        Параметр general_search_value: поиск записей, у которых хотя бы одно из полей содержит заданное значение
+        """
         stmt = select(self.model).filter_by(**kwargs)
+
+        # Если передан параметр general_search_value, то добавляем фильтр для поиска по всем полям модели
+        # Сработает, если только для конкртеной модели определён атрибут ful_search_fields,
+        # который содержит список полей модели, по которым нужно искать
+        query = general_search_value.strip() if general_search_value is not None else ""
+        if query and self.model.ful_search_fields:
+            stmt = stmt.where(
+                or_(
+                    *(
+                        cast(getattr(self.model, column.name), Text).icontains(query, autoescape=True)
+                        for column in self.model.ful_search_fields
+                    )
+                )
+            )
+
         if pagination:
             stmt = stmt.offset(pagination.offset).limit(pagination.limit)
         result = await self.session.execute(stmt)
