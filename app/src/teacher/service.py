@@ -25,10 +25,12 @@ class TeacherService:
             raise NotFoundException(service="Teacher", message="Преподаватель с таким id не найден")
         return teacher
 
-    async def _get_teachers(self, pagination: Pagination) -> list[Teacher]:
+    async def _get_teachers(self, pagination: Pagination, general_search_value: str | None = None) -> list[Teacher]:
         """Получение всех преподавателей"""
         filter_data = {}
-        teachers = await self.teacher_repo.get_entities_by_filter(pagination=pagination, **filter_data)
+        teachers = await self.teacher_repo.get_entities_by_filter(
+            general_search_value=general_search_value, pagination=pagination, **filter_data
+        )
         return teachers
 
     async def _create_teacher(self, teacher_data: CreateTeacher) -> Teacher:
@@ -42,7 +44,7 @@ class TeacherService:
             lastname=teacher_data.lastname,
             phone_number=teacher_data.phone_number,
             email=teacher_data.email,
-            teacher_category=teacher_data.teacher_category
+            teacher_category=teacher_data.teacher_category,
         )
 
         new_teacher = await self.teacher_repo.create_entity(teacher)

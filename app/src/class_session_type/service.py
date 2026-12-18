@@ -29,10 +29,14 @@ class ClassSessionTypeService:
             )
         return session_type
 
-    async def _get_types(self, pagination: Pagination) -> list[ClassSessionType]:
+    async def _get_types(
+        self, pagination: Pagination, general_search_value: str | None = None
+    ) -> list[ClassSessionType]:
         """Получение всех типов занятий"""
         filter_data = {}
-        types = await self.type_repo.get_entities_by_filter(pagination=pagination, **filter_data)
+        types = await self.type_repo.get_entities_by_filter(
+            general_search_value=general_search_value, pagination=pagination, **filter_data
+        )
         return types
 
     async def _create_type(self, type_data: CreateClassSessionType) -> ClassSessionType:
@@ -57,9 +61,7 @@ class ClassSessionTypeService:
         delete_result = await self.type_repo.delete_entity(session_type)
         return delete_result
 
-    async def _update_type(
-        self, name: str, type_data: UpdateClassSessionType
-    ) -> ClassSessionType:
+    async def _update_type(self, name: str, type_data: UpdateClassSessionType) -> ClassSessionType:
         """Обновление типа занятия"""
         session_type = await self._get_type_by_name(name)
 

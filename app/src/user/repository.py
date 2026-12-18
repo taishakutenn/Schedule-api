@@ -4,3 +4,4 @@ from app.db.models.user import User
 
 class UserRepository(BaseRepository):
     model = User
+    full_search_fields = ("username", "email", "role", "is_active")

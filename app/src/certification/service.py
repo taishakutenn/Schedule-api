@@ -26,10 +26,14 @@ class CertificationService:
             )
         return certification
 
-    async def _get_certifications(self, pagination: Pagination) -> list[Certification]:
+    async def _get_certifications(
+        self, pagination: Pagination, general_search_value: str | None = None
+    ) -> list[Certification]:
         """Получение всех форм аттестации"""
         filter_data = {}
-        certifications = await self.certification_repo.get_entities_by_filter(pagination=pagination, **filter_data)
+        certifications = await self.certification_repo.get_entities_by_filter(
+            general_search_value=general_search_value, pagination=pagination, **filter_data
+        )
         return certifications
 
     async def _create_certification(self, certification_data: CreateCertification) -> Certification:
@@ -60,9 +64,7 @@ class CertificationService:
         delete_result = await self.certification_repo.delete_entity(certification)
         return delete_result
 
-    async def _update_certification(
-        self, subject_id: int, certification_data: UpdateCertification
-    ) -> Certification:
+    async def _update_certification(self, subject_id: int, certification_data: UpdateCertification) -> Certification:
         """Обновление формы аттестации"""
         certification = await self._get_certification_by_subject_id(subject_id)
 

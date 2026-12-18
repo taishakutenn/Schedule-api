@@ -26,10 +26,14 @@ class TeacherCategoryService:
             raise NotFoundException(service="TeacherCategory", message="Категория с таким названием не найдена")
         return category
 
-    async def _get_categories(self, pagination: Pagination) -> list[TeachersCategory]:
+    async def _get_categories(
+        self, pagination: Pagination, general_search_value: str | None = None
+    ) -> list[TeachersCategory]:
         """Получение всех категорий"""
         filter_data = {}
-        categories = await self.category_repo.get_entities_by_filter(pagination=pagination, **filter_data)
+        categories = await self.category_repo.get_entities_by_filter(
+            general_search_value=general_search_value, pagination=pagination, **filter_data
+        )
         return categories
 
     async def _create_category(self, category_data: CreateTeacherCategory) -> TeachersCategory:

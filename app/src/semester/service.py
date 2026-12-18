@@ -25,7 +25,9 @@ class SemesterService:
             raise NotFoundException(service="Semester", message="Семестр с таким ID не найден")
         return semester
 
-    async def _get_semesters(self, pagination: Pagination, filters: SemestersFilters) -> list[Semester]:
+    async def _get_semesters(
+        self, pagination: Pagination, filters: SemestersFilters, general_search_value: str | None = None
+    ) -> list[Semester]:
         """Получение семестров с необязательной фильтрацией"""
         filter_data = filters.model_dump(
             exclude_unset=True,
@@ -34,7 +36,9 @@ class SemesterService:
         if filters.plan_id is not None:
             await self.plan_service._get_plan_by_id(filters.plan_id)
 
-        semesters = await self.semester_repo.get_entities_by_filter(pagination=pagination, **filter_data)
+        semesters = await self.semester_repo.get_entities_by_filter(
+            general_search_value=general_search_value, pagination=pagination, **filter_data
+        )
         return semesters
 
     async def _create_semester(self, semester_data: CreateSemester) -> Semester:

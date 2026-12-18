@@ -24,8 +24,9 @@ async def get_semesters(
     semester_service: Annotated[SemesterService, Depends(SemesterService)],
     pagination: Annotated[Pagination, Depends()],
     filters: Annotated[SemestersFilters, Depends()],
+    general_search_value: str | None = None,
 ):
-    return await semester_service._get_semesters(pagination, filters)
+    return await semester_service._get_semesters(pagination, filters, general_search_value=general_search_value)
 
 
 @semester_router.delete("/{semester_id}", response_model=bool, status_code=200)
@@ -34,5 +35,7 @@ async def delete_semester(semester_id: int, semester_service: Annotated[Semester
 
 
 @semester_router.put("/{semester_id}", response_model=ShowSemester, status_code=200)
-async def update_semester(semester_id: int, body: UpdateSemester, semester_service: Annotated[SemesterService, Depends(SemesterService)]):
+async def update_semester(
+    semester_id: int, body: UpdateSemester, semester_service: Annotated[SemesterService, Depends(SemesterService)]
+):
     return await semester_service._update_semester(semester_id, body)

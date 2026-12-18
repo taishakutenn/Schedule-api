@@ -23,18 +23,19 @@ class PaymentFormService:
             raise NotFoundException(service="PaymentForm", message="Форма оплаты с таким названием не найдена")
         return payment_form
 
-    async def _get_payment_forms(self, pagination: Pagination) -> list[PaymentForm]:
+    async def _get_payment_forms(
+        self, pagination: Pagination, general_search_value: str | None = None
+    ) -> list[PaymentForm]:
         """Получение всех форм оплаты"""
         filter_data = {}
-        payment_forms = await self.payment_form_repo.get_entities_by_filter(pagination=pagination, **filter_data)
+        payment_forms = await self.payment_form_repo.get_entities_by_filter(
+            general_search_value=general_search_value, pagination=pagination, **filter_data
+        )
         return payment_forms
 
     async def _create_payment_form(self, payment_form_data: CreatePaymentForm) -> PaymentForm:
         """Создание новой формы оплаты"""
-        payment_form = PaymentForm(
-            name=payment_form_data.name,
-            is_state_funded=payment_form_data.is_state_funded
-        )
+        payment_form = PaymentForm(name=payment_form_data.name, is_state_funded=payment_form_data.is_state_funded)
 
         new_payment_form = await self.payment_form_repo.create_entity(payment_form)
         return new_payment_form

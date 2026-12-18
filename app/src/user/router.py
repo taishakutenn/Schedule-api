@@ -12,18 +12,15 @@ user_router = APIRouter(prefix="/user", tags=["users"])
 
 
 @user_router.post("/register", response_model=ShowUser, status_code=200)
-async def create_user(
-    body: CreateUser,
-    user_service: Annotated[UserService, Depends(UserService)]
-):
+async def create_user(body: CreateUser, user_service: Annotated[UserService, Depends(UserService)]):
     return await user_service._create_user(body)
 
 
 @user_router.get("/search/by-uuid/{user_uuid}", response_model=ShowUser, status_code=200)
 async def get_user_by_uuid(
-    user_uuid: UUID, 
+    user_uuid: UUID,
     user_service: Annotated[UserService, Depends(UserService)],
-    current_user: Annotated[User, Depends(RoleChecker(["admin"]))]
+    current_user: Annotated[User, Depends(RoleChecker(["admin"]))],
 ):
     return await user_service._get_user_by_uuid(user_uuid)
 
@@ -31,25 +28,27 @@ async def get_user_by_uuid(
 @user_router.get("/search/all", response_model=list[ShowUser], status_code=200)
 async def get_users(
     user_service: Annotated[UserService, Depends(UserService)],
-    current_user: Annotated[User, Depends(RoleChecker(["admin"]))]
+    current_user: Annotated[User, Depends(RoleChecker(["admin"]))],
+    general_search_value: str | None = None,
 ):
-    return await user_service._get_users()
+    return await user_service._get_users(general_search_value=general_search_value)
 
 
 @user_router.get("/search/by-role/{role}", response_model=list[ShowUser], status_code=200)
 async def get_users_by_role(
     role: str,
     user_service: Annotated[UserService, Depends(UserService)],
-    current_user: Annotated[User, Depends(RoleChecker(["admin"]))]
+    current_user: Annotated[User, Depends(RoleChecker(["admin"]))],
+    general_search_value: str | None = None,
 ):
-    return await user_service._get_users_by_role(role)
+    return await user_service._get_users_by_role(role, general_search_value=general_search_value)
 
 
 @user_router.delete("/delete/{uuid}", response_model=bool, status_code=200)
 async def delete_user(
     uuid: UUID,
     user_service: Annotated[UserService, Depends(UserService)],
-    current_user: Annotated[User, Depends(RoleChecker(["admin"]))]
+    current_user: Annotated[User, Depends(RoleChecker(["admin"]))],
 ):
     return await user_service._delete_user(uuid)
 
@@ -59,6 +58,6 @@ async def update_user(
     uuid: UUID,
     body: UpdateUser,
     user_service: Annotated[UserService, Depends(UserService)],
-    current_user: Annotated[User, Depends(RoleChecker(["admin"]))]
+    current_user: Annotated[User, Depends(RoleChecker(["admin"]))],
 ):
     return await user_service._update_user(uuid, body)

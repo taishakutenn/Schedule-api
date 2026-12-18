@@ -4,3 +4,4 @@ from app.db.models.cabinet import Cabinet
 
 class CabinetRepository(BaseRepository):
     model = Cabinet
+    full_search_fields = ("number", "state", "building_number", "capacity")

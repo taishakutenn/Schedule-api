@@ -23,13 +23,17 @@ class CabinetService:
             raise NotFoundException(service="Cabinet", message="Кабинет с таким ID не найден")
         return cabinet
 
-    async def _get_cabinets(self, pagination: Pagination, filters: CabinetsFilters) -> list[Cabinet]:
+    async def _get_cabinets(
+        self, pagination: Pagination, filters: CabinetsFilters, general_search_value: str | None
+    ) -> list[Cabinet]:
         """Получение кабинетов с необязательной фильтрацией"""
         filter_data = filters.model_dump(
             exclude_unset=True,
             exclude_none=True,
         )
-        cabinets = await self.cabinet_repo.get_entities_by_filter(pagination=pagination, **filter_data)
+        cabinets = await self.cabinet_repo.get_entities_by_filter(
+            general_search_value, pagination=pagination, **filter_data
+        )
         return cabinets
 
     async def _create_cabinet(self, cabinet_data: CreateCabinet) -> Cabinet:

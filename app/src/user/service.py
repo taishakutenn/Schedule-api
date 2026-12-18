@@ -23,7 +23,7 @@ class UserService:
         if not user:
             raise NotFoundException(service="User", message="Пользователь с таким uuid не найден")
         return user
-    
+
     async def _get_user_by_email(self, email: str) -> User:
         """Получение пользователя по email"""
         user = await self.user_repo.get_entity_by_filter(email=email)
@@ -31,15 +31,15 @@ class UserService:
             raise NotFoundException(service="User", message="Пользователь с таким email не найден")
         return user
 
-    async def _get_users_by_role(self, role: str) -> list[User]:
+    async def _get_users_by_role(self, role: str, general_search_value: str | None = None) -> list[User]:
         """Получение всех пользователей по роли"""
-        users = await self.user_repo.get_entities_by_filter(role=role)
+        users = await self.user_repo.get_entities_by_filter(general_search_value=general_search_value, role=role)
         return users
 
-    async def _get_users(self) -> list[User]:
+    async def _get_users(self, general_search_value: str | None = None) -> list[User]:
         """Получение всех пользователей"""
         filter_data = {}
-        users = await self.user_repo.get_entities_by_filter(**filter_data)
+        users = await self.user_repo.get_entities_by_filter(general_search_value=general_search_value, **filter_data)
         return users
 
     async def _create_user(self, user_data: CreateUser) -> User:
@@ -53,7 +53,7 @@ class UserService:
             username=user_data.username,
             email=user_data.email,
             role=user_data.role,
-            hashed_password=get_password_hash(user_data.password)
+            hashed_password=get_password_hash(user_data.password),
         )
 
         new_user = await self.user_repo.create_entity(user)
@@ -77,14 +77,3 @@ class UserService:
 
         updated_user = await self.user_repo.update_entity(user)
         return updated_user
-        
-
-        
-
-        
-
-
-        
-        
-
-            

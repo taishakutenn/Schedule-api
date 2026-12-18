@@ -27,8 +27,9 @@ async def get_cabinets(
     cabinet_service: Annotated[CabinetService, Depends(CabinetService)],
     pagination: Annotated[Pagination, Depends()],
     filters: Annotated[CabinetsFilters, Depends()],
+    general_search_value: str | None = None,
 ):
-    return await cabinet_service._get_cabinets(pagination, filters)
+    return await cabinet_service._get_cabinets(pagination, filters, general_search_value)
 
 
 @cabinet_router.delete("/{cabinet_id}", response_model=bool, status_code=200)

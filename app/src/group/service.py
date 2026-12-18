@@ -29,7 +29,9 @@ class GroupService:
             raise NotFoundException(service="Group", message="Группа с таким названием не найдена")
         return group
 
-    async def _get_groups(self, pagination: Pagination, filters: GroupsFilters) -> list[Group]:
+    async def _get_groups(
+        self, pagination: Pagination, filters: GroupsFilters, general_search_value: str | None = None
+    ) -> list[Group]:
         """Получение групп с необязательной фильтрацией"""
         filter_data = filters.model_dump(
             exclude_unset=True,
@@ -38,7 +40,9 @@ class GroupService:
         if filters.specialty_code is not None:
             await self.specialty_service._get_specialty_by_code(filters.specialty_code)
 
-        groups = await self.group_repo.get_entities_by_filter(pagination=pagination, **filter_data)
+        groups = await self.group_repo.get_entities_by_filter(
+            general_search_value=general_search_value, pagination=pagination, **filter_data
+        )
         return groups
 
     async def _create_group(self, group_data: CreateGroup) -> Group:

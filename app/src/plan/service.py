@@ -25,7 +25,9 @@ class PlanService:
             raise NotFoundException(service="Plan", message="Учебный план с таким ID не найден")
         return plan
 
-    async def _get_plans(self, pagination: Pagination, filters: PlansFilters) -> list[Plan]:
+    async def _get_plans(
+        self, pagination: Pagination, filters: PlansFilters, general_search_value: str | None = None
+    ) -> list[Plan]:
         """Получение учебных планов с необязательной фильтрацией"""
         filter_data = filters.model_dump(
             exclude_unset=True,
@@ -34,7 +36,9 @@ class PlanService:
         if filters.specialty_code is not None:
             await self.specialty_service._get_specialty_by_code(filters.specialty_code)
 
-        plans = await self.plan_repo.get_entities_by_filter(pagination=pagination, **filter_data)
+        plans = await self.plan_repo.get_entities_by_filter(
+            general_search_value=general_search_value, pagination=pagination, **filter_data
+        )
         return plans
 
     async def _create_plan(self, plan_data: CreatePlan) -> Plan:

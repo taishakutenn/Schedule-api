@@ -24,8 +24,9 @@ async def get_plans(
     plan_service: Annotated[PlanService, Depends(PlanService)],
     pagination: Annotated[Pagination, Depends()],
     filters: Annotated[PlansFilters, Depends()],
+    general_search_value: str | None = None,
 ):
-    return await plan_service._get_plans(pagination, filters)
+    return await plan_service._get_plans(pagination, filters, general_search_value=general_search_value)
 
 
 @plan_router.delete("/{plan_id}", response_model=bool, status_code=200)

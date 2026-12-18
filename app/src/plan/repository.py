@@ -4,3 +4,4 @@ from app.db.models.plan import Plan
 
 class PlanRepository(BaseRepository):
     model = Plan
+    full_search_fields = ("year", "specialty_code")

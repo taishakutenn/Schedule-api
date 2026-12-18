@@ -4,3 +4,4 @@ from app.db.models.specialty import Specialty
 
 class SpecialtyRepository(BaseRepository):
     model = Specialty
+    full_search_fields = ("code", "title")

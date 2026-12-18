@@ -24,8 +24,9 @@ async def get_groups(
     group_service: Annotated[GroupService, Depends(GroupService)],
     pagination: Annotated[Pagination, Depends()],
     filters: Annotated[GroupsFilters, Depends()],
+    general_search_value: str | None = None,
 ):
-    return await group_service._get_groups(pagination, filters)
+    return await group_service._get_groups(pagination, filters, general_search_value=general_search_value)
 
 
 @group_router.delete("/{name}", response_model=bool, status_code=200)

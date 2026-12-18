@@ -4,3 +4,4 @@ from app.db.models.teachers_category import TeachersCategory
 
 class TeacherCategoryRepository(BaseRepository):
     model = TeachersCategory
+    full_search_fields = ("name",)
