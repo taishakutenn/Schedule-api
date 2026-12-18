@@ -43,15 +43,15 @@ class BaseRepository:
         stmt = select(self.model).filter_by(**kwargs)
 
         # Если передан параметр general_search_value, то добавляем фильтр для поиска по всем полям модели
-        # Сработает, если только для конкртеной модели определён атрибут ful_search_fields,
+        # Сработает, если только для конкртеной модели определён атрибут full_search_fields,
         # который содержит список полей модели, по которым нужно искать
         query = general_search_value.strip() if general_search_value is not None else ""
-        if query and self.model.ful_search_fields:
+        if query and self.model.full_search_fields:
             stmt = stmt.where(
                 or_(
                     *(
                         cast(getattr(self.model, column.name), Text).icontains(query, autoescape=True)
-                        for column in self.model.ful_search_fields
+                        for column in self.model.full_search_fields
                     )
                 )
             )
