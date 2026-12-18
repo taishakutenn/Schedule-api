@@ -15,6 +15,7 @@ class BaseRepository:
     """Базовый класс слоя репозиториев, нужен для базовых crud-операций"""
 
     model = None
+    full_search_fields = ()
 
     def __init__(self, session: AsyncSession):
         self.session = session
@@ -34,7 +35,7 @@ class BaseRepository:
         return result.scalar_one_or_none()
 
     async def get_entities_by_filter(
-        self, pagination: Pagination | None = None, general_search_value: str | None = None, **kwargs
+        self, general_search_value: str | None = None, pagination: Pagination | None = None, **kwargs
     ) -> list[ModelType]:
         """
         Метод для получения множества записей по заданному фильтру
@@ -46,12 +47,12 @@ class BaseRepository:
         # Сработает, если только для конкртеной модели определён атрибут full_search_fields,
         # который содержит список полей модели, по которым нужно искать
         query = general_search_value.strip() if general_search_value is not None else ""
-        if query and self.model.full_search_fields:
+        if query and self.full_search_fields:
             stmt = stmt.where(
                 or_(
                     *(
-                        cast(getattr(self.model, column.name), Text).icontains(query, autoescape=True)
-                        for column in self.model.full_search_fields
+                        cast(getattr(self.model, field_name), Text).icontains(query, autoescape=True)
+                        for field_name in self.full_search_fields
                     )
                 )
             )
