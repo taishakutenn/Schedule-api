@@ -23,8 +23,9 @@ async def get_building_by_number(number: int, building_service: Annotated[Buildi
 async def get_buildings(
     building_service: Annotated[BuildingService, Depends(BuildingService)],
     pagination: Annotated[Pagination, Depends()],
+    general_search_value: str | None = None,
 ):
-    return await building_service._get_buildings(pagination)
+    return await building_service._get_buildings(pagination, general_search_value)
 
 
 @building_router.delete("/{number}", response_model=bool, status_code=200)
@@ -33,5 +34,7 @@ async def delete_building(number: int, building_service: Annotated[BuildingServi
 
 
 @building_router.put("/{number}", response_model=ShowBuilding, status_code=200)
-async def update_building(number: int, body: UpdateBuilding, building_service: Annotated[BuildingService, Depends(BuildingService)]):
+async def update_building(
+    number: int, body: UpdateBuilding, building_service: Annotated[BuildingService, Depends(BuildingService)]
+):
     return await building_service._update_building(number, body)

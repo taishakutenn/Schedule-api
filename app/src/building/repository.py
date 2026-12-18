@@ -4,3 +4,4 @@ from app.db.models.building import Building
 
 class BuildingRepository(BaseRepository):
     model = Building
+    full_search_fields = ("number", "city", "address")
