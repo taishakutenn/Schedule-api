@@ -12,6 +12,8 @@ class ClassSession(IDMixin, Base):
 
     number: Mapped[int] = mapped_column(Integer)
     date: Mapped[Date] = mapped_column(Date)
+    # None — занятие для всей группы; 1, 2, ... — номер подгруппы.
+    subgroup_number: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     # Foreign keys
     teacher_assignment_id: Mapped[int] = mapped_column(
