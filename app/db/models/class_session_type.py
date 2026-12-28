@@ -13,6 +13,4 @@ class ClassSessionType(Base):
     is_stream: Mapped[bool] = mapped_column(Boolean, default=False)
 
     # Relationships
-    class_sessions: Mapped[list["ClassSession"]] = relationship(
-        back_populates="session_type"
-    )
+    class_sessions: Mapped[list["ClassSession"]] = relationship(back_populates="session_type")

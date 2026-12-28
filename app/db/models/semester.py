@@ -15,9 +15,7 @@ class Semester(IDMixin, Base):
     practice_weeks: Mapped[float] = mapped_column(Numeric)
 
     # Foreign keys
-    plan_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("plans.id", onupdate="CASCADE")
-    )
+    plan_id: Mapped[int] = mapped_column(Integer, ForeignKey("plans.id", onupdate="CASCADE"))
 
     # Relationships
     plan: Mapped["Plan"] = relationship(back_populates="semesters")

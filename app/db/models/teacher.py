@@ -24,6 +24,4 @@ class Teacher(Base):
     # Relationships
     category: Mapped["TeachersCategory"] = relationship(back_populates="teachers")
     advised_groups: Mapped[list["Group"]] = relationship(back_populates="advisor")
-    assignments: Mapped[list["TeacherAssignment"]] = relationship(
-        back_populates="teacher"
-    )
+    assignments: Mapped[list["TeacherAssignment"]] = relationship(back_populates="teacher")

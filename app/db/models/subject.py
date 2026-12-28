@@ -24,14 +24,10 @@ class Subject(Base):
     intermediate_assessment_hours: Mapped[int] = mapped_column(Integer)
 
     # Foreign keys
-    semester_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("semesters.id", onupdate="CASCADE")
-    )
+    semester_id: Mapped[int] = mapped_column(Integer, ForeignKey("semesters.id", onupdate="CASCADE"))
 
     # Relationships
     semester: Mapped["Semester"] = relationship(back_populates="subjects")
     certification: Mapped["Certification"] = relationship(back_populates="subject")
-    assignments: Mapped[list["TeacherAssignment"]] = relationship(
-        back_populates="subject"
-    )
+    assignments: Mapped[list["TeacherAssignment"]] = relationship(back_populates="subject")
     streams: Mapped[list["Stream"]] = relationship(back_populates="subject")

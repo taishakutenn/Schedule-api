@@ -15,12 +15,8 @@ class Cabinet(IDMixin, Base):
     state: Mapped[str | None] = mapped_column(String(50))
 
     # Foreign keys
-    building_number: Mapped[int] = mapped_column(
-        Integer, ForeignKey("buildings.number", onupdate="CASCADE")
-    )
+    building_number: Mapped[int] = mapped_column(Integer, ForeignKey("buildings.number", onupdate="CASCADE"))
 
     # Relationships
     building: Mapped["Building"] = relationship(back_populates="cabinets")
-    class_sessions: Mapped[list["ClassSession"]] = relationship(
-        back_populates="cabinet"
-    )
+    class_sessions: Mapped[list["ClassSession"]] = relationship(back_populates="cabinet")

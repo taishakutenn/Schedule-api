@@ -11,9 +11,7 @@ class ChapterInPlan(IDMixin, CodeNameMixin, Base):
 
     __tablename__ = "chapter_in_plan"
 
-    plan_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("plans.id", onupdate="CASCADE")
-    )
+    plan_id: Mapped[int] = mapped_column(Integer, ForeignKey("plans.id", onupdate="CASCADE"))
 
     # Relationships
     plan: Mapped["Plan"] = relationship(back_populates="chapters")

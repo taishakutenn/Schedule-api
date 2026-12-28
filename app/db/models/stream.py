@@ -13,12 +13,8 @@ class Stream(Base):
     name: Mapped[str | None] = mapped_column(String(255))
 
     # Foreign keys
-    group_id: Mapped[int] = mapped_column(
-        String(50), ForeignKey("groups.name", onupdate="CASCADE"), primary_key=True
-    )
-    subject_id: Mapped[int] = mapped_column(
-        BigInteger, ForeignKey("subjects.id", onupdate="CASCADE"), primary_key=True
-    )
+    group_id: Mapped[int] = mapped_column(String(50), ForeignKey("groups.name", onupdate="CASCADE"), primary_key=True)
+    subject_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("subjects.id", onupdate="CASCADE"), primary_key=True)
 
     # Relationships
     group: Mapped["Group"] = relationship(back_populates="streams")

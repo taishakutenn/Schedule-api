@@ -17,18 +17,12 @@ class ClassSession(IDMixin, Base):
     teacher_assignment_id: Mapped[int] = mapped_column(
         BigInteger, ForeignKey("teacher_assignments.id", onupdate="CASCADE")
     )
-    cabinet_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("cabinets.id", onupdate="CASCADE")
-    )
+    cabinet_id: Mapped[int] = mapped_column(Integer, ForeignKey("cabinets.id", onupdate="CASCADE"))
     class_session_type: Mapped[str] = mapped_column(
         String(50), ForeignKey("class_session_types.name", onupdate="CASCADE")
     )
 
     # Relationships
-    assignment: Mapped["TeacherAssignment"] = relationship(
-        back_populates="class_sessions"
-    )
+    assignment: Mapped["TeacherAssignment"] = relationship(back_populates="class_sessions")
     cabinet: Mapped["Cabinet"] = relationship(back_populates="class_sessions")
-    session_type: Mapped["ClassSessionType"] = relationship(
-        back_populates="class_sessions"
-    )
+    session_type: Mapped["ClassSessionType"] = relationship(back_populates="class_sessions")

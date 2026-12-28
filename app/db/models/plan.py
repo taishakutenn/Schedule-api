@@ -13,9 +13,7 @@ class Plan(IDMixin, Base):
     year: Mapped[int] = mapped_column(Integer)
 
     # Foreign keys
-    specialty_code: Mapped[str] = mapped_column(
-        String(20), ForeignKey("specialties.code", onupdate="CASCADE")
-    )
+    specialty_code: Mapped[str] = mapped_column(String(20), ForeignKey("specialties.code", onupdate="CASCADE"))
 
     # Relationships
     specialty: Mapped["Specialty"] = relationship(back_populates="plans")

@@ -9,9 +9,7 @@ class Certification(Base):
 
     __tablename__ = "certifications"
 
-    subject_id: Mapped[int] = mapped_column(
-        BigInteger, ForeignKey("subjects.id", onupdate="CASCADE"), primary_key=True
-    )
+    subject_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("subjects.id", onupdate="CASCADE"), primary_key=True)
     credit: Mapped[bool] = mapped_column(Boolean)
     differentiated_credit: Mapped[bool] = mapped_column(Boolean)
     course_project: Mapped[bool] = mapped_column(Boolean)

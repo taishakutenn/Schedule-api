@@ -14,9 +14,7 @@ class CycleInChapter(IDMixin, CodeNameMixin, Base):
     contains_modules: Mapped[bool] = mapped_column(Boolean)
 
     # Foreign keys
-    chapter_in_plan_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("chapter_in_plan.id", onupdate="CASCADE")
-    )
+    chapter_in_plan_id: Mapped[int] = mapped_column(Integer, ForeignKey("chapter_in_plan.id", onupdate="CASCADE"))
 
     # Relationships
     chapter: Mapped["ChapterInPlan"] = relationship(back_populates="cycles")
