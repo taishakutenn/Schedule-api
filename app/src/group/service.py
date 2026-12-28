@@ -60,6 +60,7 @@ class GroupService:
             name=group_data.name,
             year_admission=group_data.year_admission,
             count_students=group_data.count_students,
+            count_subgroups=group_data.count_subgroups,
             group_advisor_id=group_data.group_advisor_id,
             specialty_code=group_data.specialty_code,
             payment_form=group_data.payment_form,
